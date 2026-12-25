@@ -68,11 +68,15 @@
 		}
 
 		let cancelled = false;
+		let requestInProgress = false;
 
 		const roundedLat = hasGps ? Math.round(lat * 20) / 20 : null;
 		const roundedLon = hasGps ? Math.round(lon * 20) / 20 : null;
 
-		(async () => {
+		const refreshWeather = async () => {
+			if (cancelled || requestInProgress) return;
+			requestInProgress = true;
+
 			try {
 				const response = await api.getWeatherAtLocation({
 					lat: roundedLat!,
@@ -85,11 +89,17 @@
 				}
 			} catch {
 				// Failure case: silently omit weather and leave location unchanged
+			} finally {
+				requestInProgress = false;
 			}
-		})();
+		};
+
+		void refreshWeather();
+		const weatherInterval = setInterval(() => void refreshWeather(), 10 * 60 * 1000);
 
 		return () => {
 			cancelled = true;
+			clearInterval(weatherInterval);
 		};
 	});
 
