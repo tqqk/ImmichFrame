@@ -25,6 +25,7 @@ General:
   ShowPeopleDesc: true
   ShowAlbumName: true
   ShowImageLocation: true
+  ShowPhotoLocationWeather: true
   PrimaryColor: PrimaryColor_TEST
   SecondaryColor: SecondaryColor_TEST
   Style: Style_TEST

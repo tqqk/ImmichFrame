@@ -20,6 +20,7 @@
 		split?: boolean;
 		hasBday?: boolean;
 		showLocation?: boolean;
+		showPhotoLocationWeather?: boolean;
 		showPhotoDate?: boolean;
 		showImageDesc?: boolean;
 		showPeopleDesc?: boolean;
@@ -43,6 +44,7 @@
 		split = false,
 		hasBday = false,
 		showLocation = true,
+		showPhotoLocationWeather = false,
 		showPhotoDate = true,
 		showImageDesc = true,
 		showPeopleDesc = true,
@@ -112,6 +114,7 @@
 							asset={assets[0]}
 							{interval}
 							{showLocation}
+							{showPhotoLocationWeather}
 							{showPhotoDate}
 							{showImageDesc}
 							{showPeopleDesc}
@@ -137,6 +140,7 @@
 							asset={assets[1]}
 							{interval}
 							{showLocation}
+							{showPhotoLocationWeather}
 							{showPhotoDate}
 							{showImageDesc}
 							{showPeopleDesc}
@@ -161,6 +165,7 @@
 						asset={assets[0]}
 						{interval}
 						{showLocation}
+						{showPhotoLocationWeather}
 						{showPhotoDate}
 						{showImageDesc}
 						{showPeopleDesc}

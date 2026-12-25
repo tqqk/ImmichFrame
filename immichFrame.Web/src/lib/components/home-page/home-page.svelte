@@ -492,6 +492,7 @@
 		<div class="absolute h-screen w-screen">
 			<AssetComponent
 				showLocation={$configStore.showImageLocation}
+				showPhotoLocationWeather={$configStore.showPhotoLocationWeather}
 				interval={currentDuration}
 				showPhotoDate={$configStore.showPhotoDate}
 				showImageDesc={$configStore.showImageDesc}

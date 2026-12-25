@@ -17,6 +17,7 @@ namespace ImmichFrame.Core.Interfaces
         public bool ShowTagsDesc { get; }
         public bool ShowAlbumName { get; }
         public bool ShowImageLocation { get; }
+        public bool ShowPhotoLocationWeather { get; }
         public string? ImageLocationFormat { get; }
         public string? PrimaryColor { get; }
         public string? SecondaryColor { get; }

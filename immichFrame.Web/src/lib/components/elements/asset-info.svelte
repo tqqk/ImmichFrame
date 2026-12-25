@@ -1,8 +1,10 @@
 <script lang="ts">
-	import { type AlbumResponseDto, type AssetResponseDto } from '$lib/immichFrameApi';
+	import * as api from '$lib/index';
+	import { type AlbumResponseDto, type AssetResponseDto, type IWeather } from '$lib/immichFrameApi';
 	import { format } from 'date-fns';
 	import * as locale from 'date-fns/locale';
 	import { configStore } from '$lib/stores/config.store';
+	import { clientIdentifierStore } from '$lib/stores/persist.store';
 	import Icon from './icon.svelte';
 	import { mdiCalendar, mdiMapMarker, mdiAccount, mdiText, mdiImageAlbum, mdiTag } from '@mdi/js';
 
@@ -10,6 +12,7 @@
 		asset: AssetResponseDto;
 		albums: AlbumResponseDto[];
 		showLocation: boolean;
+		showPhotoLocationWeather?: boolean;
 		showPhotoDate: boolean;
 		showImageDesc: boolean;
 		showPeopleDesc: boolean;
@@ -22,6 +25,7 @@
 		asset,
 		albums,
 		showLocation,
+		showPhotoLocationWeather = false,
 		showPhotoDate,
 		showImageDesc,
 		showPeopleDesc,
@@ -29,6 +33,65 @@
 		showAlbumName,
 		split,
 	}: Props = $props();
+
+	let locationWeather = $state<IWeather | null>(null);
+	let weatherRequestId = 0;
+
+	const weatherIconId = $derived.by(() => {
+		if (!locationWeather?.iconId) return null;
+		const firstId = locationWeather.iconId.split(',')[0].trim();
+		return firstId || null;
+	});
+
+	$effect(() => {
+		const enabled = showLocation && showPhotoLocationWeather;
+		const lat = asset.exifInfo?.latitude;
+		const lon = asset.exifInfo?.longitude;
+		const assetId = asset.id;
+		const clientIdentifier = $clientIdentifierStore;
+
+		const hasGps =
+			lat !== null &&
+			lat !== undefined &&
+			lon !== null &&
+			lon !== undefined &&
+			Number.isFinite(lat) &&
+			Number.isFinite(lon);
+
+		// Always clear previous photo's weather immediately so it never flashes on a new photo
+		locationWeather = null;
+		const requestId = ++weatherRequestId;
+		void assetId;
+
+		if (!enabled || !hasGps) {
+			return;
+		}
+
+		let cancelled = false;
+
+		const roundedLat = hasGps ? Math.round(lat * 20) / 20 : null;
+		const roundedLon = hasGps ? Math.round(lon * 20) / 20 : null;
+
+		(async () => {
+			try {
+				const response = await api.getWeatherAtLocation({
+					lat: roundedLat!,
+					lon: roundedLon!,
+					clientIdentifier
+				});
+				if (cancelled || requestId !== weatherRequestId) return;
+				if (response.status === 200 && response.data) {
+					locationWeather = response.data;
+				}
+			} catch {
+				// Failure case: silently omit weather and leave location unchanged
+			}
+		})();
+
+		return () => {
+			cancelled = true;
+		};
+	});
 
 	function formatLocation(format: string, city?: string, state?: string, country?: string) {
 		const locationParts: Array<string> = [];
@@ -113,6 +176,36 @@
 				<Icon path={mdiMapMarker} />
 				<span class="info-text" class:short-text={split}>{location}</span>
 			</p>
+			{#if showPhotoLocationWeather && locationWeather}
+				<p
+					id="photolocationweather"
+					class="info-item photo-location-weather"
+					class:short-text={split}
+				>
+					{#if $configStore.weatherIconUrl && weatherIconId}
+						<img
+							src={$configStore.weatherIconUrl.replace(
+								'{IconId}',
+								encodeURIComponent(weatherIconId)
+							)}
+							class="photo-location-weather-icon"
+							alt={locationWeather.description ?? ''}
+						/>
+					{/if}
+					{#if locationWeather.temperature !== null && locationWeather.temperature !== undefined}
+						<span class="photo-location-weather-temp">
+							{locationWeather.temperature.toFixed(1)}<span class="photo-location-weather-unit"
+								>{locationWeather.unit ?? '°'}</span
+							>
+						</span>
+					{/if}
+					{#if $configStore.showWeatherDescription && locationWeather.description}
+						<span class="photo-location-weather-desc info-text" class:short-text={split}>
+							{locationWeather.description}
+						</span>
+					{/if}
+				</p>
+			{/if}
 		{/if}
 	</div>
 {/if}
@@ -132,5 +225,25 @@
 	}
 	.short-text {
 		max-width: 22vw;
+	}
+	.photo-location-weather {
+		justify-content: flex-end;
+		gap: 0.35rem;
+		font-size: 0.9em;
+		opacity: 0.9;
+		margin-top: 0;
+	}
+	.photo-location-weather-icon {
+		width: 1.5em;
+		height: 1.5em;
+		object-fit: contain;
+		flex-shrink: 0;
+	}
+	.photo-location-weather-temp {
+		white-space: nowrap;
+		flex-shrink: 0;
+	}
+	.photo-location-weather-desc {
+		white-space: nowrap;
 	}
 </style>

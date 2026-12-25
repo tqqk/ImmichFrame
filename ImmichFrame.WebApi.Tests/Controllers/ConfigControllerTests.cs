@@ -38,6 +38,7 @@ namespace ImmichFrame.WebApi.Tests.Controllers
                 ShowTagsDesc = false,
                 ShowAlbumName = false,
                 ShowImageLocation = false,
+                ShowPhotoLocationWeather = true,
                 ImageLocationFormat = "City",
                 PrimaryColor = "#112233",
                 SecondaryColor = "#445566",

@@ -19,6 +19,7 @@ public class ClientSettingsDto(IClientSettings settings) : IClientSettings
     public bool ShowTagsDesc => settings.ShowTagsDesc;
     public bool ShowAlbumName => settings.ShowAlbumName;
     public bool ShowImageLocation => settings.ShowImageLocation;
+    public bool ShowPhotoLocationWeather => settings.ShowPhotoLocationWeather;
     public string? ImageLocationFormat => settings.ImageLocationFormat;
     public string? PrimaryColor => settings.PrimaryColor;
     public string? SecondaryColor => settings.SecondaryColor;

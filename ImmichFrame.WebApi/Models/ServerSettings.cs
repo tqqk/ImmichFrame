@@ -52,6 +52,7 @@ public class GeneralSettings : IGeneralSettings
     public bool ShowTagsDesc { get; set; } = true;
     public bool ShowAlbumName { get; set; } = true;
     public bool ShowImageLocation { get; set; } = true;
+    public bool ShowPhotoLocationWeather { get; set; } = false;
     public string? PrimaryColor { get; set; }
     public string? SecondaryColor { get; set; }
     public string Style { get; set; } = "none";

@@ -34,6 +34,7 @@ public class LiveGeneralSettings(ISettingsProvider _provider) : IGeneralSettings
     public bool ShowTagsDesc => Current.ShowTagsDesc;
     public bool ShowAlbumName => Current.ShowAlbumName;
     public bool ShowImageLocation => Current.ShowImageLocation;
+    public bool ShowPhotoLocationWeather => Current.ShowPhotoLocationWeather;
     public string? ImageLocationFormat => Current.ImageLocationFormat;
     public string? PrimaryColor => Current.PrimaryColor;
     public string? SecondaryColor => Current.SecondaryColor;

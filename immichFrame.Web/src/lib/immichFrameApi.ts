@@ -46,6 +46,7 @@ export type GeneralSettings = {
     showTagsDesc?: boolean;
     showAlbumName?: boolean;
     showImageLocation?: boolean;
+    showPhotoLocationWeather?: boolean;
     primaryColor?: string | null;
     secondaryColor?: string | null;
     style?: string | null;
@@ -99,6 +100,8 @@ export type ExifResponseDto = {
     city?: string | null;
     state?: string | null;
     country?: string | null;
+    latitude?: number | null;
+    longitude?: number | null;
     dateTimeOriginal?: string | null;
     description?: string | null;
     exifImageWidth?: number | null;
@@ -179,6 +182,7 @@ export type ClientSettingsDto = {
     showTagsDesc?: boolean;
     showAlbumName?: boolean;
     showImageLocation?: boolean;
+    showPhotoLocationWeather?: boolean;
     imageLocationFormat?: string | null;
     primaryColor?: string | null;
     secondaryColor?: string | null;
@@ -396,6 +400,22 @@ export function getWeather({ clientIdentifier }: {
         status: 200;
         data: IWeather;
     }>(`/api/Weather${QS.query(QS.explode({
+        clientIdentifier
+    }))}`, {
+        ...opts
+    });
+}
+export function getWeatherAtLocation({ lat, lon, clientIdentifier }: {
+    lat?: number;
+    lon?: number;
+    clientIdentifier?: string;
+} = {}, opts?: Oazapfts.RequestOpts) {
+    return oazapfts.fetchJson<{
+        status: 200;
+        data: IWeather;
+    }>(`/api/Weather/location${QS.query(QS.explode({
+        lat,
+        lon,
         clientIdentifier
     }))}`, {
         ...opts

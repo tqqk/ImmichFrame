@@ -883,6 +883,62 @@
           }
         }
       }
+    },
+    "/api/Weather/location": {
+      "get": {
+        "tags": [
+          "Weather"
+        ],
+        "operationId": "GetWeatherAtLocation",
+        "parameters": [
+          {
+            "name": "lat",
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "lon",
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "clientIdentifier",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/IWeather"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IWeather"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IWeather"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1116,6 +1172,9 @@
           "showImageLocation": {
             "type": "boolean"
           },
+          "showPhotoLocationWeather": {
+            "type": "boolean"
+          },
           "imageLocationFormat": {
             "type": "string",
             "nullable": true
@@ -1179,6 +1238,16 @@
           },
           "country": {
             "type": "string",
+            "nullable": true
+          },
+          "latitude": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "longitude": {
+            "type": "number",
+            "format": "double",
             "nullable": true
           },
           "dateTimeOriginal": {
@@ -1300,6 +1369,9 @@
             "type": "boolean"
           },
           "showImageLocation": {
+            "type": "boolean"
+          },
+          "showPhotoLocationWeather": {
             "type": "boolean"
           },
           "primaryColor": {

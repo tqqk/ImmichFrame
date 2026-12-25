@@ -131,6 +131,8 @@ General:
   ShowAlbumName: true # boolean
   # Displays the location of the current image.
   ShowImageLocation: true # boolean
+  # Displays current weather under the photo location when the photo has GPS coordinates. Requires ShowImageLocation and WeatherApiKey.
+  ShowPhotoLocationWeather: false # boolean
   # Lets you choose a primary color for your UI. Use hex with alpha value to edit opacity.
   PrimaryColor: "#f5deb3" # string
   # Lets you choose a secondary color for your UI. (Only used with `style=solid or transition`) Use hex with alpha value to edit opacity.

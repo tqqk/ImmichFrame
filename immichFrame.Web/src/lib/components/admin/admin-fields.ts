@@ -84,6 +84,12 @@ export const generalSections: SectionDef[] = [
 			{ key: 'showAlbumName', label: 'Show album name', type: 'checkbox' },
 			{ key: 'showImageLocation', label: 'Show image location', type: 'checkbox' },
 			{
+				key: 'showPhotoLocationWeather',
+				label: 'Show photo location weather',
+				type: 'checkbox',
+				help: 'Shows current weather under the photo location when the photo has GPS coordinates. Requires Show image location and an OpenWeatherMap API key.'
+			},
+			{
 				key: 'imageLocationFormat',
 				label: 'Image location format',
 				type: 'text',

@@ -23,6 +23,7 @@ General:
   ShowPeopleDesc: true
   ShowAlbumName: true
   ShowImageLocation: true
+  ShowPhotoLocationWeather: false
   PrimaryColor: '#f5deb3'
   SecondaryColor: '#000000'
   Style: none
